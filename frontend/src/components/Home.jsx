@@ -3,6 +3,8 @@ import Navbar from "./Navbar.jsx";
 import BookSection from "./BookSection.jsx";
 import Footer from "./Footer.jsx";
 import { useBooks } from "../context/BookContext.jsx";
+import MysteryBanner from "./MysteryBanner.jsx";
+import ChristmasHero from "./ChristmasHero.jsx";
 
 export default function Home() {
   const { books, loading, error } = useBooks();
@@ -12,15 +14,8 @@ export default function Home() {
       <Navbar />
 
       <main>
-        {/* MAIN FEATURED BANNER */}
-        <section className="home-featured-banner">
-          <Link to="/books" aria-label="Explore featured books">
-            <img
-              src="/books.webp"
-              alt="Book Banner"
-            />
-          </Link>
-        </section>
+          {/* MAIN FEATURED BANNER */}
+        <ChristmasHero />
 
         {/* INTRODUCTION */}
         <section className="home-welcome">
@@ -41,15 +36,7 @@ export default function Home() {
         </section>
 
         {/* EDITORIAL READING BANNER */}
-        <section className="home-reading-banner">
-          <Link to="/books" aria-label="Discover more books">
-            <img
-              src="/conspiracy.webp"
-              alt="Books open a window to the world"
-              loading="lazy"
-            />
-          </Link>
-        </section>
+        <MysteryBanner />
 
         {/* BESTSELLERS */}
         <section className="home-shelf">
