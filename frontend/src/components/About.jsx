@@ -1,7 +1,8 @@
-
 import { Link } from "react-router-dom";
 import Navbar from "./Navbar.jsx";
 import Footer from "./Footer.jsx";
+import GoldenHourHero from "./GoldenHourHero.jsx";
+import MidnightShelfStrip from "./MidnightShelfStrip.jsx";
 
 export default function About() {
   return (
@@ -9,13 +10,8 @@ export default function About() {
       <Navbar />
 
       <main>
-        {/* TOP BANNER */}
-        <section className="about-hero">
-          <img
-            src="/trunk.webp"
-            alt="Uplifting stories and wonderful books"
-          />
-        </section>
+        {/* GOLDEN HOUR HERO BANNER */}
+        <GoldenHourHero />
 
         {/* OUR STORY */}
         <section className="about-story">
@@ -58,15 +54,6 @@ export default function About() {
           </div>
         </section>
 
-        {/* FULL WIDTH READING BANNER */}
-        {/* <section className="about-wide-banner">
-          <img
-            src="/about-2.jpg"
-            alt="Books are a window to the world"
-            loading="lazy"
-          />
-        </section> */}
-
         {/* OUR VALUES */}
         <section className="about-values">
           <div className="about-values-intro">
@@ -85,8 +72,12 @@ export default function About() {
 
           <div className="about-values-grid">
             <article className="about-value-card">
-              <span className="about-value-number">01</span>
+              <span className="about-value-number">
+                01
+              </span>
+
               <h3>Discover</h3>
+
               <p>
                 Find stories, ideas, and authors that
                 spark your curiosity.
@@ -94,8 +85,12 @@ export default function About() {
             </article>
 
             <article className="about-value-card">
-              <span className="about-value-number">02</span>
+              <span className="about-value-number">
+                02
+              </span>
+
               <h3>Connect</h3>
+
               <p>
                 Share the joy of reading and feel
                 part of a community of book lovers.
@@ -103,8 +98,12 @@ export default function About() {
             </article>
 
             <article className="about-value-card">
-              <span className="about-value-number">03</span>
+              <span className="about-value-number">
+                03
+              </span>
+
               <h3>Inspire</h3>
+
               <p>
                 Let every new book open the door
                 to a different way of seeing the world.
@@ -113,14 +112,8 @@ export default function About() {
           </div>
         </section>
 
-        {/* ADVENTURE FEATURE */}
-        <section className="about-adventure">
-          <img
-            src="/banner.webp"
-            alt="A fantasy landscape with a dragon and castle"
-            loading="lazy"
-          />
-        </section>
+        {/* MIDNIGHT SHELF STRIP */}
+        <MidnightShelfStrip />
 
         {/* FINAL CALL TO ACTION */}
         <section className="about-final">
@@ -135,7 +128,10 @@ export default function About() {
             Find the book that speaks to you.
           </p>
 
-          <Link to="/books" className="about-shop-button">
+          <Link
+            to="/books"
+            className="about-shop-button"
+          >
             Explore Our Books
           </Link>
         </section>
