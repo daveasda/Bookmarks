@@ -5,13 +5,14 @@ import BookSection from "./BookSection.jsx";
 import Footer from "./Footer.jsx";
 import { useBooks } from "../context/BookContext.jsx";
 import { API_URL } from "../config/api";
-
+import WinterHolidayBanner from "./WinterHolidayBanner.jsx";
 
 const filters = ["All", "Fiction", "Fantasy", "Dystopian", "Self Help"];
 
 export default function Shop() {
   const { books, loading, error } = useBooks();
   const [searchParams] = useSearchParams();
+
   const [category, setCategory] = useState("All");
   const [sort, setSort] = useState("featured");
   const [authors, setAuthors] = useState([]);
@@ -21,6 +22,7 @@ export default function Shop() {
   // Navbar sends searches to /books?search=your-keyword.
   const rawSearch = (searchParams.get("search") || "").trim();
   const searchTerm = rawSearch.toLowerCase();
+
   useEffect(() => {
     // Clear previous author results
     setAuthors([]);
@@ -66,8 +68,6 @@ export default function Shop() {
     return () => controller.abort();
   }, [searchTerm]);
 
-
-
   const filtered = books.filter((book) => {
     const matchesCategory =
       category === "All" ||
@@ -75,83 +75,126 @@ export default function Shop() {
 
     const matchesSearch =
       !searchTerm ||
-      [book.title, book.author, book.genre, book.description, book.isbn].some(
-        (value) => String(value ?? "").toLowerCase().includes(searchTerm)
+      [
+        book.title,
+        book.author,
+        book.genre,
+        book.description,
+        book.isbn,
+      ].some((value) =>
+        String(value ?? "").toLowerCase().includes(searchTerm)
       );
 
     return matchesCategory && matchesSearch;
   });
 
   const shown = [...filtered].sort((a, b) =>
-    sort === "low" ? a.price - b.price : sort === "high" ? b.price - a.price : 0
+    sort === "low"
+      ? a.price - b.price
+      : sort === "high"
+      ? b.price - a.price
+      : 0
   );
 
   return (
     <div className="bm-editorial bm-shop">
       <Navbar />
-      <main>
-        <section className="bm-hero" aria-label="BookMarks shop">
-          <img src="/shop.webp" alt="Explore the BookMarks collection" />
-        </section>
 
+      <main>
+        {/* WINTER HOLIDAY BANNER */}
+        <WinterHolidayBanner />
+
+        {/* SHOP INTRODUCTION */}
         <header className="bm-shop-intro">
-          <span className="bm-kicker">THE BOOKMARKS BOOKSHELF</span>
+          <span className="bm-kicker">
+            THE BOOKMARKS BOOKSHELF
+          </span>
+
           <h1>
-            {rawSearch ? `Search results for "${rawSearch}"` : "Browse our books"}
+            {rawSearch
+              ? `Search results for "${rawSearch}"`
+              : "Browse our books"}
           </h1>
-          <p>Explore our collection and find something worth turning the page for.</p>
+
+          <p>
+            Explore our collection and find something worth
+            turning the page for.
+          </p>
         </header>
 
-                
+        {/* MATCHING AUTHORS */}
         {searchTerm && (
           <section className="bm-author-results">
             <h2>Matching Authors</h2>
 
-            {authorsLoading && <p>Searching authors...</p>}
+            {authorsLoading && (
+              <p>Searching authors...</p>
+            )}
 
             {authorsError && (
               <p role="alert">{authorsError}</p>
             )}
 
-            {!authorsLoading && !authorsError && authors.length > 0 && (
-              <div className="bm-author-results-grid">
-                {authors.map((author) => (
-                  <Link
-                    key={author.author_id}
-                    to={`/authors/${author.author_id}`}
-                    className="bm-author-result-card"
-                  >
-                    <img
-                      src={author.image_url || "/images/no-author.jpg"}
-                      alt={author.name}
-                      onError={(e) => {
-                        e.currentTarget.style.display = "none";
-                      }}
-                    />
+            {!authorsLoading &&
+              !authorsError &&
+              authors.length > 0 && (
+                <div className="bm-author-results-grid">
+                  {authors.map((author) => (
+                    <Link
+                      key={author.author_id}
+                      to={`/authors/${author.author_id}`}
+                      className="bm-author-result-card"
+                    >
+                      <img
+                        src={
+                          author.image_url ||
+                          "/images/no-author.jpg"
+                        }
+                        alt={author.name}
+                        onError={(e) => {
+                          e.currentTarget.style.display = "none";
+                        }}
+                      />
 
-                    <div>
-                      <h3>{author.name}</h3>
-                      <span>View author profile →</span>
-                    </div>
-                  </Link>
-                ))}
-              </div>
-            )}
+                      <div>
+                        <h3>{author.name}</h3>
+                        <span>View author profile →</span>
+                      </div>
+                    </Link>
+                  ))}
+                </div>
+              )}
 
-            {!authorsLoading && !authorsError && authors.length === 0 && (
-              <p>No matching author profiles found.</p>
-            )}
+            {!authorsLoading &&
+              !authorsError &&
+              authors.length === 0 && (
+                <p>No matching author profiles found.</p>
+              )}
           </section>
         )}
 
-        <section className="bm-shop-catalog" aria-label="Browse books">
+        {/* BOOK CATALOGUE */}
+        <section
+          id="book-catalog"
+          className="bm-shop-catalog"
+          aria-label="Browse books"
+        >
           <div className="bm-shop-toolbar">
-            <div className="bm-filter-list" aria-label="Filter by genre">
+
+            {/* GENRE FILTERS */}
+            <div
+              className="bm-filter-list"
+              aria-label="Filter by genre"
+            >
               {filters.map((filter) => (
                 <button
                   key={filter}
                   type="button"
-                  className={category === filter ? "bm-filter active" : "bm-filter"}
+                  className={
+                    category === filter
+                      ? "bm-filter active"
+                      : "bm-filter"
+                  }
                   onClick={() => setCategory(filter)}
                   aria-pressed={category === filter}
                 >
@@ -159,28 +202,55 @@ export default function Shop() {
                 </button>
               ))}
             </div>
+
+            {/* SORTING */}
             <label className="bm-sort">
               Sort by{" "}
-              <select value={sort} onChange={(e) => setSort(e.target.value)}>
-                <option value="featured">Featured</option>
-                <option value="low">Price: low to high</option>
-                <option value="high">Price: high to low</option>
+
+              <select
+                value={sort}
+                onChange={(e) => setSort(e.target.value)}
+              >
+                <option value="featured">
+                  Featured
+                </option>
+
+                <option value="low">
+                  Price: low to high
+                </option>
+
+                <option value="high">
+                  Price: high to low
+                </option>
               </select>
             </label>
           </div>
 
+          {/* BOOK RESULTS */}
           {loading ? (
-            <p className="bm-results">Loading books...</p>
+            <p className="bm-results">
+              Loading books...
+            </p>
           ) : error ? (
-            <p className="bm-empty">Unable to load books: {error}</p>
+            <p className="bm-empty">
+              Unable to load books: {error}
+            </p>
           ) : (
             <>
               <p className="bm-results">
-                {shown.length} {shown.length === 1 ? "book" : "books"}
+                {shown.length}{" "}
+                {shown.length === 1 ? "book" : "books"}
               </p>
+
               {shown.length ? (
                 <BookSection
-                  title={rawSearch ? "Matching books" : category === "All" ? "All books" : category}
+                  title={
+                    rawSearch
+                      ? "Matching books"
+                      : category === "All"
+                      ? "All books"
+                      : category
+                  }
                   books={shown}
                 />
               ) : (
@@ -194,6 +264,7 @@ export default function Shop() {
           )}
         </section>
       </main>
+
       <Footer />
     </div>
   );

@@ -5,16 +5,18 @@ import Footer from "./Footer.jsx";
 import { useBooks } from "../context/BookContext.jsx";
 import MysteryBanner from "./MysteryBanner.jsx";
 import ChristmasHero from "./ChristmasHero.jsx";
+import EditorsPicks from "./EditorsPicks.jsx";
+import SnowyNightBanner from "./SnowyNightBanner.jsx";
 
 export default function Home() {
-  const { books, loading, error } = useBooks();
+  const { books } = useBooks();
 
   return (
     <div className="bm-editorial bm-home">
       <Navbar />
 
       <main>
-          {/* MAIN FEATURED BANNER */}
+        {/* MAIN FEATURED BANNER */}
         <ChristmasHero />
 
         {/* INTRODUCTION */}
@@ -45,6 +47,7 @@ export default function Home() {
               <span className="home-eyebrow">
                 READER FAVORITES
               </span>
+
               <h2>Bestsellers</h2>
             </div>
 
@@ -59,16 +62,43 @@ export default function Home() {
           />
         </section>
 
-        {/* EDITORIAL READING BANNER */}
-        <section className="home-reading-banner">
-          <Link to="/books" aria-label="Discover more books">
-            <img
-              src="/calamity.webp"
-              alt="Books open a window to the world"
-              loading="lazy"
+        {/* PERSONALIZED BOOK COLLECTION */}
+        <section className="home-featured-collection">
+
+          <div className="home-featured-info">
+            <span className="home-eyebrow">
+              ✦ THE BOOKMARKS PERSONAL EDIT
+            </span>
+
+            <h2>Your taste. Your stories.</h2>
+
+            <p>
+              Every reader has a unique story. Imagine a
+              bookshelf that evolves with your taste,
+              learns from your past purchases, and brings
+              your next favorite read a little closer.
+              Discover a world of books curated with you in mind.
+            </p>
+
+            <Link to="/books" className="home-featured-link">
+              Discover your next read →
+            </Link>
+          </div>
+
+          <div className="home-featured-books">
+            <h2 className="home-featured-title">
+              Picked just for you
+            </h2>
+
+            <BookSection
+              books={books.slice(0, 4)}
             />
-          </Link>
+          </div>
+
         </section>
+
+        {/* FICTION PROMOTION */}
+        <EditorsPicks />
 
         {/* CURATED COLLECTION */}
         <section className="home-shelf">
@@ -77,6 +107,7 @@ export default function Home() {
               <span className="home-eyebrow">
                 HANDPICKED FOR YOU
               </span>
+
               <h2>Discover something wonderful</h2>
             </div>
 
@@ -91,163 +122,8 @@ export default function Home() {
           />
         </section>
 
-        {/* FICTION PROMOTION */}
-        <section className="home-feature-story">
-          <div className="home-feature-story-image">
-            <img
-              src="/try.webp"
-              alt="A selection of featured fiction books"
-              loading="lazy"
-            />
-          </div>
-
-          <div className="home-feature-story-content">
-            <span className="home-eyebrow">
-              STORIES WORTH SHARING
-            </span>
-
-            <h2>Fiction that stays with you.</h2>
-
-            <p>
-              From unforgettable characters to
-              extraordinary worlds, discover stories
-              that make every page count.
-            </p>
-
-            <Link to="/books" className="home-primary-link">
-              Explore fiction
-            </Link>
-          </div>
-        </section>
-
-        {/* MORE BOOKS */}
-        <section className="home-shelf">
-          <div className="home-shelf-heading">
-            <div>
-              <span className="home-eyebrow">
-                KEEP EXPLORING
-              </span>
-              <h2>More books to love</h2>
-            </div>
-
-            <Link to="/books" className="home-view-all">
-              Shop the collection
-            </Link>
-          </div>
-
-          {/* LITERARY SPOTLIGHT */}
-          <section className="home-literary-feature">
-            <div className="home-literary-content">
-              <span className="home-eyebrow">
-                THE BOOKMARKS SPOTLIGHT
-              </span>
-
-              <h2>A story worth getting lost in.</h2>
-
-              <p>
-                Discover captivating fiction, unforgettable
-                characters, and stories that stay with you
-                long after the final page.
-              </p>
-
-              <Link to="/shop" className="home-primary-link">
-                Explore fiction
-              </Link>
-            </div>
-
-            <div className="home-literary-art">
-              <img
-                src="/peck.jpg"
-                alt="Peck and Peck featured novel"
-                loading="lazy"
-              />
-            </div>
-          </section>
-          <BookSection
-            title="More to discover"
-            books={books.slice(10, 15)}
-          />
-        </section>
-
-        
-        {/* FEATURED BOOK COLLECTION */}
-        <section className="home-featured-collection">
-
-          {/* LEFT: PROMOTIONAL CONTENT */}
-          <div className="home-featured-info">
-
-            <span className="home-eyebrow">
-              THE BOOKMARKS EDIT
-            </span>
-
-            <h2>Stories worth discovering</h2>
-
-            <p>
-              Discover unforgettable characters, captivating
-              stories, and your next favorite read.
-              Explore our carefully selected collection.
-            </p>
-
-            <Link to="/shop" className="home-featured-link">
-              Explore all books →
-            </Link>
-
-          </div>
-
-          {/* RIGHT: BOOK COLLECTION */}
-          <div className="home-featured-books">
-
-            <h2 className="home-featured-title">
-              Featured Books
-            </h2>
-
-            <BookSection
-              books={books.slice(0, 4)}
-            />
-
-          </div>
-
-        </section>
-
-        {/* FANTASY SPOTLIGHT */}
-        <section className="home-fantasy-feature">
-          <div className="home-fantasy-art">
-            <img
-              src="/sarah.jfif"
-              alt="Sarah J. Maas fantasy book promotion"
-              loading="lazy"
-            />
-          </div>
-
-          <div className="home-fantasy-content">
-            <span className="home-eyebrow">
-              ESCAPE INTO ANOTHER WORLD
-            </span>
-
-            <h2>Where magic meets imagination.</h2>
-
-            <p>
-              Discover enchanting worlds, extraordinary
-              adventures, and the stories that make
-              fantasy impossible to put down.
-            </p>
-
-            <Link to="/shop" className="home-fantasy-button">
-              Explore fantasy
-            </Link>
-          </div>
-        </section>
-        {/* EDITORIAL READING BANNER */}
-        <section className="home-reading-banner">
-          <Link to="/books" aria-label="Discover more books">
-            <img
-              src="/dinosaur.webp"
-              alt="Books open a window to the world"
-              loading="lazy"
-            />
-          </Link>
-        </section>
-
+        {/* SNOWY NIGHT BANNER */}
+        <SnowyNightBanner />
 
         {/* FINAL SHOPPING INVITATION */}
         <section className="home-final-cta">
