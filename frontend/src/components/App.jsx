@@ -28,6 +28,7 @@ import ResetPassword from "./ResetPassword.jsx";
 import VerifyEmail from "./VerifyEmail";
 import ReadingTracker from "./ReadingTracker";
 import ReadingWrapped from "./ReadingWrapped";
+import Chatbot from "./Chatbot.jsx";
 
 
 function App() {
@@ -65,6 +66,7 @@ function App() {
               <Route path="/reading-tracker" element={<ReadingTracker />} />
               <Route path="/reading-wrapped" element={<ReadingWrapped />} />
             </Routes>
+            <Chatbot />
           </CartProvider>
         </BookProvider>
       </AuthProvider>
