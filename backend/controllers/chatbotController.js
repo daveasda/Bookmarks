@@ -22,6 +22,9 @@ const cookieOptions = {
 // POST /api/chat
 // ------------------------------------------
 
+// Log the missing-key problem once, not on every request.
+let warnedNotConfigured = false;
+
 export function createChatHandler({
   runTurn = runChatTurn,
   findAccount = findAccountById,
@@ -41,6 +44,12 @@ export function createChatHandler({
     }
 
     if (!isConfigured()) {
+      if (!warnedNotConfigured) {
+        warnedNotConfigured = true;
+        console.error(
+          "Chatbot disabled: ANTHROPIC_API_KEY is not set. Add it to backend/.env and restart the server."
+        );
+      }
       return res.status(503).json({
         message: "The assistant is not available right now.",
       });
